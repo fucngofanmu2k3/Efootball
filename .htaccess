@@ -1,0 +1,14 @@
+# EFOOTBALL - DIRECTORY INDEX CONFIGURATION
+DirectoryIndex index.php index.html
+Options -Indexes
+
+# Development tools and private fixtures are not public web pages.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:\.git|\.fyp-report-qa|tests|tasks)(?:/|$) - [F,L,NC]
+</IfModule>
+
+# Serve application pages and assets, not source scripts or database exports.
+<FilesMatch "(?i)\.(?:sql|ps1|py|cjs|log|ini|docx|bak)$">
+    Require all denied
+</FilesMatch>
